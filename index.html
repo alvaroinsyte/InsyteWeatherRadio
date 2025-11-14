@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal del Tiempo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="light">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>Portal del Tiempo</h1>
+          <p class="lead">Panel para insertar y organizar widgets meteorológicos</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="themeToggle">🌓 Tema</button>
+        <button class="btn primary" id="addWidgetBtn">➕ Añadir widget</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-head">
+          <div>
+            <strong>Widgets</strong>
+            <div class="hint">Arrastra para reordenar. Los cambios se guardan automáticamente.</div>
+          </div>
+          <div class="small-note">Soporta iframes, scripts y snippets HTML.</div>
+        </div>
+
+        <div class="grid" id="widgetsGrid"></div>
+
+        <footer>
+          <div>Plantilla generada por ChatGPT — Personalízala a tu gusto.</div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3>Añadir widget</h3>
+      
+      <label class="small-note">Nombre del widget</label>
+      <input id="widgetName" placeholder="Ej: Meteo - Madrid" />
+
+      <label class="small-note">Código de inserción o URL</label>
+      <textarea id="embedCode" placeholder="Pega el código HTML/iframe/script"></textarea>
+
+      <div class="row">
+        <label><input type="checkbox" id="useIframe"> Usar iframe si es URL</label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="cancelAdd">Cancelar</button>
+        <button class="btn primary" id="saveAdd">Guardar widget</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
